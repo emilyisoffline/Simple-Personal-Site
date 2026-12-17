@@ -48,12 +48,14 @@ body {
     bottom: 0;
     min-width: 100%;
     min-height: 100%;
+    filter: blur(8px) brightness(50%);
+    transform: scale(1.05); 
 }
 
 #socials {
     position: absolute;
     object-position: center center;
-    background-color: rgba(0, 0, 0, 0.451);
+    /* background-color: rgba(0, 0, 0, 0.451); */
     border-radius: 1em;
     padding: 1rem;
     margin: 0;
@@ -65,14 +67,14 @@ body {
     overflow: hidden;
 }
 
-#socials > a > img {
+#socials > a > svg, #socials > a > img {
     padding: 1em;
     height: 4em;
     transition: scale 200ms;
-    fill: #ffffff;
+    fill: white;
 }
 
-#socials > a > img:hover {
+#socials > a > img:hover, #socials > a > svg:hover {
     padding: 1em;
     scale: 1.05;
     cursor:pointer;
@@ -91,6 +93,7 @@ body {
 }
 
 #creditText {
+    font-family: 'Quicksand', sans-serif;
     margin: 0;
     padding: 0;
 }
