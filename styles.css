@@ -1,38 +1,49 @@
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap');
-body {
-    margin: 0;
-    overflow: hidden; /* Hide scrollbars */
-    user-select: none;
-    user-zoom: none;
-
-}
 
 * {
-    cursor: url('https://tobiasahlin.com/static/cursors/default.png'), auto;
-  }
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh; /* Fixes mobile browser address bar clipping */
+    width: 100%;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    background-color: #000;
+}
+
+/* Only apply custom cursor on non-touch desktop devices */
+@media (hover: hover) and (pointer: fine) {
+    * {
+        cursor: url('https://tobiasahlin.com/static/cursors/default.png'), auto;
+    }
+}
 
 #overlay {
-    display: table-cell;
-    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    height: 100dvh;
     width: 100%;
-    position: fixed; /* Stay in place */
-    background-color: rgb(0,0,0); /* Black fallback color */
+    position: fixed;
+    inset: 0;
+    background-color: #000;
     color: white;
-    transition: opacity 1500ms;
+    transition: opacity 1500ms ease;
     margin: 0;
-    padding: 0;
-    font-size: 2em;
+    padding: 1rem;
+    font-size: clamp(1.5rem, 5vw, 2rem);
     z-index: 10;
     text-align: center;
-    vertical-align: middle;
 }
 
 #entertext {
-    top: 50%;
-    left: 50%;
     color: #fff;
-    position: absolute;
-    transform: translate(-50%,-50%);
     font-family: 'Quicksand', sans-serif;
     margin: 0;
     padding: 0;
@@ -40,64 +51,123 @@ body {
 
 .hidden {
     opacity: 0;
+    pointer-events: none;
 }
 
 #video-background {
     position: fixed;
-    right: 0;
-    bottom: 0;
-    min-width: 100%;
-    min-height: 100%;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    transform: translate(-50%, -50%) scale(1.08);
+    object-fit: cover; /* Keeps video centered and full-bleed on vertical phones */
     filter: blur(8px) brightness(50%);
-    transform: scale(1.05); 
+    z-index: 0;
 }
 
 #socials {
-    position: absolute;
-    object-position: center center;
-    /* background-color: rgba(0, 0, 0, 0.451); */
-    border-radius: 1em;
-    padding: 1rem;
-    margin: 0;
+    position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
+    width: min(92vw, 460px);
+    padding: 1rem;
     color: #fff;
     z-index: 5;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
 }
 
-#socials > a > svg, #socials > a > img {
-    padding: 1em;
-    height: 4em;
-    transition: scale 200ms;
-    fill: white;
+#social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: clamp(1rem, 5vw, 2rem);
 }
 
-#socials > a {
+#social-links > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
+    padding: 0.5rem;
 }
 
-#socials > a > img:hover, #socials > a > svg:hover {
-    padding: 1em;
-    scale: 1.05;
-    cursor:pointer;
+#social-links > a > svg,
+#social-links > a > img {
+    height: clamp(2.6rem, 11vw, 4rem);
+    width: auto;
+    transition: transform 200ms ease;
+    fill: white;
+    display: block;
 }
 
+@media (hover: hover) {
+    #social-links > a:hover > img,
+    #social-links > a:hover > svg {
+        transform: scale(1.08);
+        cursor: pointer;
+    }
+}
+
+#volume-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+#volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: clamp(140px, 50vw, 180px);
+    height: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    outline: none;
+    touch-action: none; /* Prevents page scroll while dragging slider */
+}
+
+#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
 
 #credit {
-    position: absolute;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
     color: white;
     opacity: 0.25;
     z-index: 4;
     text-align: center;
-    min-width: 100%;
-    bottom: 0;
-    padding-bottom: 1em;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom)); /* Clears iPhone home indicator */
+    pointer-events: none;
 }
 
 #creditText {
     font-family: 'Quicksand', sans-serif;
+    font-size: clamp(0.85rem, 3vw, 1rem);
     margin: 0;
     padding: 0;
 }

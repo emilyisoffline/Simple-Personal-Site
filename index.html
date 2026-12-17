@@ -3,79 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>emily <3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>emily &lt;3</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.js"></script>
-    <link rel="stylesheet" href="/styles.css">
-    <style>
-        #volume-control {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 15px;
-        }
-
-        #volume-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 120px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 2px;
-            outline: none;
-            cursor: pointer;
-        }
-
-        #volume-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 12px;
-            height: 12px;
-            background: #ffffff;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        #volume-slider::-moz-range-thumb {
-            width: 12px;
-            height: 12px;
-            background: #ffffff;
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-    </style>
+    <link rel="stylesheet" href="/mobile.css">
 </head>
 <body>
     <!-- made by ogu.gg/emily -->
     <div id="overlay">
-        <p id="entertext">Click to enter...</p>
+        <p id="entertext">Tap to enter...</p>
     </div>
+
     <div id="socials">
-        <!-- duplicate this -->
-        <a href="https://oguser.com/emily" target="_blank">
-            <img id="sc" src="/assets/ogu.svg">
-        </a>
-        <a href="https://anilist.co/user/cabin" target="_blank">
-            <svg role="img" viewBox="0 0 24 24" fill="white">
-                <path d="M24 17.53v2.421c0 0.71 -0.391 1.101 -1.1 1.101h-5l-0.057 -0.165L11.84 3.736c0.106 -0.502 0.46 -0.788 1.053 -0.788h2.422c0.71 0 1.1 0.391 1.1 1.1v12.38H22.9c0.71 0 1.1 0.392 1.1 1.101zM11.034 2.947l6.337 18.104h-4.918l-1.052 -3.131H6.019l-1.077 3.131H0L6.361 2.948h4.673zm-0.66 10.96 -1.69 -5.014 -1.541 5.015h3.23z" stroke-width="1"></path>
-            </svg>
-        </a>
-        <a href="https://last.fm/user/cabin" target="_blank">
-            <svg role="img" viewBox="0 0 32 32" fill="white">
-                <path d="M14.131 22.948l-1.172-3.193c0 0-1.912 2.131-4.771 2.131-2.537 0-4.333-2.203-4.333-5.729 0-4.511 2.276-6.125 4.515-6.125 3.224 0 4.245 2.089 5.125 4.772l1.161 3.667c1.161 3.561 3.365 6.421 9.713 6.421 4.548 0 7.631-1.391 7.631-5.068 0-2.968-1.697-4.511-4.844-5.244l-2.344-0.511c-1.624-0.371-2.104-1.032-2.104-2.131 0-1.249 0.985-1.984 2.604-1.984 1.767 0 2.704 0.661 2.865 2.24l3.661-0.444c-0.297-3.301-2.584-4.656-6.323-4.656-3.308 0-6.532 1.251-6.532 5.245 0 2.5 1.204 4.077 4.245 4.807l2.484 0.589c1.865 0.443 2.484 1.224 2.484 2.287 0 1.359-1.323 1.921-3.828 1.921-3.703 0-5.244-1.943-6.124-4.625l-1.204-3.667c-1.541-4.765-4.005-6.531-8.891-6.531-5.287-0.016-8.151 3.385-8.151 9.192 0 5.573 2.864 8.595 8.005 8.595 4.14 0 6.125-1.943 6.125-1.943z" stroke-width="1"/>
-            </svg>
-        </a>
+        <div id="social-links">
+            <a href="https://oguser.com/emily" target="_blank" rel="noopener noreferrer">
+                <img id="sc" src="/assets/ogu.svg" alt="OGU">
+            </a>
+            <a href="https://anilist.co/user/cabin" target="_blank" rel="noopener noreferrer">
+                <svg role="img" viewBox="0 0 24 24" fill="white" aria-label="AniList">
+                    <path d="M24 17.53v2.421c0 0.71 -0.391 1.101 -1.1 1.101h-5l-0.057 -0.165L11.84 3.736c0.106 -0.502 0.46 -0.788 1.053 -0.788h2.422c0.71 0 1.1 0.391 1.1 1.1v12.38H22.9c0.71 0 1.1 0.392 1.1 1.101zM11.034 2.947l6.337 18.104h-4.918l-1.052 -3.131H6.019l-1.077 3.131H0L6.361 2.948h4.673zm-0.66 10.96 -1.69 -5.014 -1.541 5.015h3.23z" stroke-width="1"></path>
+                </svg>
+            </a>
+            <a href="https://last.fm/user/cabin" target="_blank" rel="noopener noreferrer">
+                <svg role="img" viewBox="0 0 32 32" fill="white" aria-label="Last.fm">
+                    <path d="M14.131 22.948l-1.172-3.193c0 0-1.912 2.131-4.771 2.131-2.537 0-4.333-2.203-4.333-5.729 0-4.511 2.276-6.125 4.515-6.125 3.224 0 4.245 2.089 5.125 4.772l1.161 3.667c1.161 3.561 3.365 6.421 9.713 6.421 4.548 0 7.631-1.391 7.631-5.068 0-2.968-1.697-4.511-4.844-5.244l-2.344-0.511c-1.624-0.371-2.104-1.032-2.104-2.131 0-1.249 0.985-1.984 2.604-1.984 1.767 0 2.704 0.661 2.865 2.24l3.661-0.444c-0.297-3.301-2.584-4.656-6.323-4.656-3.308 0-6.532 1.251-6.532 5.245 0 2.5 1.204 4.077 4.245 4.807l2.484 0.589c1.865 0.443 2.484 1.224 2.484 2.287 0 1.359-1.323 1.921-3.828 1.921-3.703 0-5.244-1.943-6.124-4.625l-1.204-3.667c-1.541-4.765-4.005-6.531-8.891-6.531-5.287-0.016-8.151 3.385-8.151 9.192 0 5.573 2.864 8.595 8.005 8.595 4.14 0 6.125-1.943 6.125-1.943z" stroke-width="1"/>
+                </svg>
+            </a>
+        </div>
+
         <div id="volume-control">
             <input id="volume-slider" type="range" min="0" max="0.6" step="0.001" value="0.02" aria-label="Volume">
         </div>
     </div>
+
     <div id="credit">
-        <p id="creditText">made with <3 by emily</p>
+        <p id="creditText">made with &lt;3 by emily</p>
     </div>
-    
-    <video id="video-background" src="/assets/bgloop.mp4" autoplay muted loop></video>
+
+    <!-- playsinline is required for iOS Safari autoplay -->
+    <video id="video-background" src="/assets/bgloop.mp4" autoplay muted loop playsinline></video>
+
     <script>
         const volumeSlider = document.getElementById('volume-slider');
 
@@ -86,21 +53,22 @@
             volume: parseFloat(volumeSlider.value)
         });
 
-        volumeSlider.addEventListener('input', (e) => {
+        // Update volume smoothly on both desktop drag and mobile touch
+        const updateVolume = (e) => {
             sound.volume(parseFloat(e.target.value));
-        });
+        };
+        volumeSlider.addEventListener('input', updateVolume);
+        volumeSlider.addEventListener('change', updateVolume);
 
         const overlay = document.getElementById('overlay');
         overlay.addEventListener('click', () => {
-            if (overlay.classList.contains("hidden")) {
-                return;
-            } else {
-                sound.play();
-                overlay.classList.add("hidden");
-                setTimeout(() => {
-                    overlay.style.zIndex = 0; 
-                }, 1250);
-            }                     
+            if (overlay.classList.contains("hidden")) return;
+
+            sound.play();
+            overlay.classList.add("hidden");
+            setTimeout(() => {
+                overlay.style.display = "none";
+            }, 1500);
         });
     </script>
     <!-- made by ogu.gg/luna -->
