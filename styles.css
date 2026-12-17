@@ -74,6 +74,10 @@ body {
     fill: white;
 }
 
+#socials > a {
+    text-decoration: none;
+}
+
 #socials > a > img:hover, #socials > a > svg:hover {
     padding: 1em;
     scale: 1.05;
